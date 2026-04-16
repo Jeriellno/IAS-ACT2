@@ -19,16 +19,19 @@ This is an intentionally vulnerable Node.js web application designed for advance
 3. Import the `schema.sql` file located in this directory. It will automatically create the `infosec_grading` database.
 
 ### 3. Environment Configuration
-Ensure your `.env` file matches your local MySQL config:
+Create a `.env` file with your local MySQL config. **Use a strong, unique session secret.**
 ```env
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=infosec_grading
-SESSION_SECRET=super_secret_session_key
+SESSION_SECRET=<generate-a-strong-random-secret>
+CORS_ORIGIN=http://localhost:3000
 PORT=3000
 ```
+
+> **Tip:** Generate a secure session secret with: `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"`
 
 ### 4. Running the Application
 1. Install dependencies:
