@@ -4,7 +4,7 @@ USE infosec_grading;
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL, -- Plain text intentionally
+    password VARCHAR(255) NOT NULL, -- Stored as bcrypt hash
     role VARCHAR(50) DEFAULT 'student', -- 'student' or 'professor'
     fullname VARCHAR(255) NOT NULL,
     profile_bio TEXT,
@@ -28,12 +28,12 @@ CREATE TABLE IF NOT EXISTS feedback (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert Dummy Data
+-- Insert Dummy Data (passwords are bcrypt-hashed)
 INSERT INTO users (username, password, role, fullname, profile_bio) VALUES 
-('admin_prof', 'admin123', 'professor', 'Dr. Smith', 'Tenured Professor of Computer Science.'),
-('student1', 'password1', 'student', 'John Doe', 'Senior CS Major.'),
-('student2', 'ilovecats', 'student', 'Jane Roe', 'Junior IT Major.'),
-('guest', 'guest', 'student', 'Guest User', 'Temporary account.');
+('admin_prof', '$2b$10$wdqzIuq.XoxLT/av3pvwgOgMmTbnaLueXQitsH.//yHaDn9G.k.c2', 'professor', 'Dr. Smith', 'Tenured Professor of Computer Science.'),
+('student1', '$2b$10$YhCdB5dVPBiAJeaZS8TJpe6hwXmQIjrYEvInvk2i/aKv.//luj6aO', 'student', 'John Doe', 'Senior CS Major.'),
+('student2', '$2b$10$8WwAIKHEu7.mm5NSBuZ.MugzTGAJwd6M5YYQWkP8XGs4O2YXp5db2', 'student', 'Jane Roe', 'Junior IT Major.'),
+('guest', '$2b$10$sTZPIOm043//2kUnT39ZlOXvMl9YGfshlYDKKvoxnfdqI8SWxd6Wm', 'student', 'Guest User', 'Temporary account.');
 
 INSERT INTO grades (student_id, course_name, grade, comments) VALUES
 (2, 'INFOSEC 101', 'B', 'Good understanding, needs work on labs.'),
